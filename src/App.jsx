@@ -70,7 +70,7 @@ const Hero = () => {
   );
 };
 
-const SpotlightCard = ({ title, category, description, stack, link, size = "small" }) => {
+const SpotlightCard = ({ title, category, description, stack, githubLink, liveLink, size = "small" }) => {
   const divRef = useRef(null);
   const [position, setPosition] = useState({ x: 0, y: 0 });
   const [opacity, setOpacity] = useState(0);
@@ -85,11 +85,8 @@ const SpotlightCard = ({ title, category, description, stack, link, size = "smal
   const handleMouseLeave = () => setOpacity(0);
 
   return (
-    <motion.a
+    <motion.div
       ref={divRef}
-      href={link}
-      target="_blank"
-      rel="noreferrer"
       onMouseMove={handleMouseMove}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
@@ -98,10 +95,10 @@ const SpotlightCard = ({ title, category, description, stack, link, size = "smal
       viewport={{ once: true }}
       transition={{ duration: 0.5 }}
       className={`
-        relative overflow-hidden rounded-3xl bg-ios-gray border border-white/10 group cursor-default
+        relative overflow-hidden rounded-3xl bg-ios-gray border border-white/10 group
         ${size === 'large' ? 'md:col-span-2 md:row-span-1 min-h-[320px]' : 'col-span-1 min-h-[320px]'}
-      `}
-    >
+        `}
+      >
       <div
         className="pointer-events-none absolute -inset-px opacity-0 transition-opacity duration-300 group-hover:opacity-100 z-30"
         style={{
@@ -115,19 +112,29 @@ const SpotlightCard = ({ title, category, description, stack, link, size = "smal
           <span className="px-3 py-1 rounded-full border border-white/10 bg-white/5 text-xs font-medium text-ios-subtext uppercase tracking-wider backdrop-blur-md">
             {category}
           </span>
-          <div className="bg-white/10 p-2 rounded-full opacity-0 -translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
-             <ArrowUpRight className="text-white" size={16} />
+          {/* Replaced single arrow with a gap-container for multiple links */}
+          <div className="flex gap-3 opacity-0 -translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 z-50">
+            {githubLink && (
+              <a href={githubLink} target="_blank" rel="noreferrer" title="View Source" className="bg-white/10 hover:bg-white/20 p-2 rounded-full transition-colors cursor-pointer">
+                <Github className="text-white" size={16} />
+              </a>
+            )}
+            {liveLink && (
+              <a href={liveLink} target="_blank" rel="noreferrer" title="Live Preview" className="bg-white/10 hover:bg-white/20 p-2 rounded-full transition-colors cursor-pointer">
+                <ArrowUpRight className="text-white" size={16} />
+              </a>
+            )}
           </div>
         </div>
 
-        <div className="absolute right-0 bottom-0 opacity-10 group-hover:opacity-30 transition-opacity duration-700">
-           <svg width="240" height="240" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <div className="absolute right-0 bottom-0 opacity-10 group-hover:opacity-30 transition-opacity duration-700 pointer-events-none">
+          <svg width="240" height="240" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M0 200V120C0 120 40 120 40 80C40 40 80 40 80 0" stroke="white" strokeWidth="1.5"/>
               <circle cx="80" cy="0" r="3" fill="white"/>
               <path d="M40 200V160" stroke="white" strokeWidth="1.5"/>
               <circle cx="40" cy="160" r="2" fill="white"/>
               <rect x="120" y="100" width="80" height="100" stroke="white" strokeWidth="1" strokeDasharray="4 4"/>
-           </svg>
+          </svg>
         </div>
 
         <div>
@@ -147,7 +154,7 @@ const SpotlightCard = ({ title, category, description, stack, link, size = "smal
           </div>
         </div>
       </div>
-    </motion.a>
+    </motion.div>
   );
 };
 
@@ -172,7 +179,7 @@ const Work = () => {
           category="Deep Learning" 
           description="A mini deep learning framework from scratch capable of training neural networks on real-world datasets."
           stack={["Python", "NumPy"]}
-          link="https://github.com/suryavamsigara/tenxar"
+          githubLink="https://github.com/suryavamsigara/tenxar"
         />
 
         <SpotlightCard 
@@ -181,7 +188,7 @@ const Work = () => {
           size="large"
           description="An autonomous desktop agent capable of executing arbitrary user goals through natural-language instructions."
           stack={["Python", "PyAutoGUI", "Deepseek API"]}
-          link="https://github.com/suryavamsigara/desktop-agent"
+          githubLink="https://github.com/suryavamsigara/desktop-agent"
         />
 
         <SpotlightCard 
@@ -190,7 +197,7 @@ const Work = () => {
           size="large"
           description="Terminal-based AI coding agent enabling natural-language-driven code generation and refactoring via Command Line Interface (CLI)."
           stack={["Python", "FastAPI", "PostgreSQL", "MCP", "Gemini API"]}
-          link="https://github.com/suryavamsigara/coding-agent"
+          githubLink="https://github.com/suryavamsigara/coding-agent"
         />
 
          <SpotlightCard 
@@ -198,16 +205,17 @@ const Work = () => {
           category="Agentic Workflow" 
           description="Takes a dataset and a prompt describing the plot we want and generates the plot."
           stack={["Python", "FastAPI", "Matplotlib"]}
-          link="https://github.com/suryavamsigara/agents/tree/main/plotting-agent"
+          githubLink="https://github.com/suryavamsigara/agents/tree/main/plotting-agent"
         />
 
         <SpotlightCard 
-          title="AI powered social media platform" 
-          category="Web platforms"
+          title="Semantic Search" 
+          category="Vector Search"
           size="large"
-          description="Full-stack AI powered social media platform with prompt-based dynamic feed recommendations and AI-integrated chat."
-          stack={["React.js", "FastAPI", "PostgreSQL", "Python", "Gemini API", "Pinecone"]}
-          link="https://github.com/suryavamsigara/social-app"
+          description="Search documents in 20 newsgroups dataset semantically."
+          stack={["React.js", "FastAPI", "Python", "Faiss", "Sentence Transformers"]}
+          githubLink="https://github.com/suryavamsigara/semantic-search-newsgroups"
+          liveLink="https://semantic-search-newsgroups.vercel.app/"
         />
       </div>
     </section>
